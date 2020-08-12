@@ -446,6 +446,38 @@ docker-compose up -d --build
 
 Once complete, you'll need to use [Drush to make your user account an administrator](#notes), [enable `stage_file_proxy`](#importing-files) and [other development modules](#adding-development-only-modules) ([See Step 6 of 'Build it and Run it'](#build-it-and-run-it)) etc. 
 
+### Exporting a database
+
+#### Exporting locally
+
+Most of the time exporting locally in docker can be done by:
+
+        ahoy mysql-dump ${path/to/my/local-database}.sql
+        docker-compose exec cli bash -c 'drush sql-dump --ordered-dump' > ${path/to/my/local-database}.sql
+
+<details>
+  <summary>Other ways to export a database</summary>
+
+Tested in windows (git bash) / Linux:
+
+Export a plain SQL file:
+
+        # If using windows alias - don't use winpty for this
+        unalias docker-compose
+        docker-compose exec -T cli drush sql-dump > /path/to/file.sql.gz
+        # If using windows alias - add back winpty for this.
+        alias docker-compose="winpty docker-compose"
+
+
+Import Gzipped SQL file (myfile.sql.gz)
+
+        # If using windows alias - don't use winpty for this
+        unalias docker-compose
+        docker-compose exec -T cli drush sql-dump | gzip > /path/to/file.sql.gz
+        # If using windows alias - add back winpty for this.
+        alias docker-compose="winpty docker-compose"
+
+</details>
 
 ### Importing files
 
