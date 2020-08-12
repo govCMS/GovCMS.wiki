@@ -350,6 +350,43 @@ You can either import a local database file via Drush, or rest your fingers whil
 
     **Windows users**: You may get this error: `The input device is not a TTY. If you are using mintty, try prefixing the command with 'winpty'`.
     If this appears, just run the command again with `winpty ${command}`
+
+<details>
+  <summary>Using PV to import view database import progress</summary>
+
+Tested in windows (git bash) / Linux:
+
+Install pv utility in docker:
+
+        docker-compose exec cli apk update
+        docker-compose exec cli apk add pv
+
+Import Plain SQL file:
+
+        # Get size of file in bytes.
+        size=$(wc -c /path/to/database.sql | awk '{print $1}')
+        # If using windows alias - don't use winpty for this.
+        unalias docker-compose
+        cat /path/to/database.sql | docker-compose exec -T cli bash -c "pv -f -s $size | drush sql-cli"
+        # View progress
+        $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
+        # If using windows alias - add back winpty for this.
+        alias docker-compose="winpty docker-compose"
+
+
+Import Gzipped SQL file (myfile.sql.gz)
+
+        # Get size of file in bytes.
+        size=$(wc -c /path/to/database.sql.gz | awk '{print $1}')
+        # If using windows alias - don't use winpty for this.
+        unalias docker-compose
+        cat /path/to/database.sql.gz | docker-compose exec -T cli bash -c "pv -f -s $size | gunzip | drush sql-cli"
+        # View progress
+        $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
+        # If using windows alias - add back winpty for this.
+        alias docker-compose="winpty docker-compose"
+
+</details>
     
 3. Flush the caches and refresh any asset locations
 
