@@ -31,6 +31,8 @@ Welcome to the GovCMS developer wiki. This is a community maintained wiki which 
     </tbody>
 </table>
 
+# Finding resources
+
 This page is useful to get a bird's eye view of the GovCMS digital landscape. Included here are:
 
 * [Useful links](#useful-links)
