@@ -22,7 +22,7 @@ Welcome to the GovCMS developer wiki. This is a community maintained wiki which 
             </td>
             <td>
                 <ul>
-                    <li>Try to <a href="http://asciiflow.com/">http://asciiflow.com</a>to draw diagrams.</li>
+                    <li>Try to <a href="http://asciiflow.com/">http://asciiflow.com</a> to draw diagrams.</li>
                     <li> Ironically avoid internal links and ToCs for now, because they break easily.</li>
                     <li>You can create issues in the<a href="https://github.com/govCMS/govCMS/issues"> issue queue</a> for quick feedback/updates. </li>
                 </ul>
@@ -43,7 +43,6 @@ This page is useful to get a bird's eye view of the GovCMS digital landscape. In
 
 Here are some quick links to get you to started:
 
-* GovCMS for [product evaluators](https://www.govcms.gov.au/how-it-works).
 * [Get support](https://www.govcms.support/support/login) for your existing site.
 * [Contact GovCMS](https://www.govcms.gov.au/apply-site) about hosting.
 * [SaaS FAQ](https://github.com/govCMS/govCMS/wiki/3.2-SaaS-FAQ)
