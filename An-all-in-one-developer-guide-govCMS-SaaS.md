@@ -269,7 +269,7 @@ Once your site is running correctly, you should check for updates to the images 
 GovCMS 8
 ```bash
 ahoy pull
-docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcms8lagoon/ | grep -v none | xargs -n1 docker pull | cat
+docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcms/ | grep -v none | xargs -n1 docker pull | cat
 ```
 GovCMS 7
 ```bash
@@ -292,18 +292,18 @@ Linux/Mac: (update stored images)
 
 Windows (cmd): (update stored images)
 
-        docker image ls --format "{{.Repository}}:{{.Tag}}" | findstr "govcms8lagoon/" | for /f %f in ('findstr /V "none"') do docker pull %f 
+        docker image ls --format "{{.Repository}}:{{.Tag}}" | findstr "govcms/" | for /f %f in ('findstr /V "none"') do docker pull %f 
 
 Windows (git bash): (update stored images)
 
         alias docker="winpty -Xallow-non-tty -Xplain docker"
-        docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcms8lagoon/ | grep -v none | awk "{print $1}" | xargs -n1 docker pull | cat
+        docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcms/ | grep -v none | awk "{print $1}" | xargs -n1 docker pull | cat
         # Change alias back (use "unalias docker", if you don't want to use winpty)
         alias docker="winpty docker"
 
 Windows (powershell): (update stored images)
 
-        docker image ls --format "{{.Repository}}:{{.Tag}}" | Select-String -Pattern "govcms8lagoon/" | Select-String -Pattern "none" -NotMatch | ForEach-Object -Process {docker pull $_}
+        docker image ls --format "{{.Repository}}:{{.Tag}}" | Select-String -Pattern "govcms/" | Select-String -Pattern "none" -NotMatch | ForEach-Object -Process {docker pull $_}
 
 All: (build the new govcms containers now from new images)
 
