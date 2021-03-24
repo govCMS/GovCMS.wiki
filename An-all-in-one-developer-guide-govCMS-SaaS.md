@@ -679,6 +679,21 @@ git config --local user.email ${your GitLab account email}
 ## Notes 
 - Windows users can find the `docker` commands listed in this guide inside the `.ahoy.yml` file.
 - Unless you import a database dump from another site, the out-of-the-box govCMS site will only contain the user 'admin'.
+- GovCMS SaaS sites have the uid 1 account disabled, you can enable it on your local developer site by running the following (linux/mac/windows git bash)
+
+(GovCMS 8/9)
+
+    ```bash
+    # [docker commands]
+    # If using Windows git bash / winpty for next line.
+    unalias docker-compose
+    docker-compose exec -T cli drush user-information --pipe --uid=1 | xargs | awk '{print $2}' | xargs docker-compose exec -T cli drush user-unblock
+    # If using Windows git bash / winpty for next line.
+    alias docker-compose="winpty docker-compose"
+    # [plain drush commands]
+    drush user-information --pipe --uid=1 | xargs | awk '{print $2}' | xargs drush user-unblock
+    ```
+
 - If you import a database dump from a site where your user account is NOT an administrator, you can become one by assigning your account the administrator role running:
 
     ```bash
