@@ -266,7 +266,12 @@ netstat -anb | findstr :80
 ## Image updates
 Once your site is running correctly, you should check for updates to the images on which it runs regularly. To check for updates:
 
-GovCMS 8
+GovCMS 9 (Note: To be changed when govcms9lagoon images become available.)
+```bash
+ahoy pull
+docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcms8lagoon/ | grep -v none | xargs -n1 docker pull | cat
+```
+GovCMS 8 (SaaS)
 ```bash
 ahoy pull
 docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcms/ | grep -v none | xargs -n1 docker pull | cat
