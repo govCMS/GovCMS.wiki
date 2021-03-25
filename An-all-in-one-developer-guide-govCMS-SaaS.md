@@ -368,11 +368,13 @@ Install pv utility in docker:
 
 Import Plain SQL file:
 
+        # Store the path to the SQL file.
+        sql_file=/path/to/database.sql
         # Get size of file in bytes.
-        size=$(wc -c /path/to/database.sql | awk '{print $1}')
+        size=$(wc -c $sql_file | awk '{print $1}')
         # If using windows alias - don't use winpty for this.
         unalias docker-compose
-        cat /path/to/database.sql | docker-compose exec -T cli bash -c "pv -f -s $size | drush sql-cli"
+        cat $sql_file | docker-compose exec -T cli bash -c "pv -f -s $size | drush sql-cli"
         # View progress
         $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
         # If using windows alias - add back winpty for this.
@@ -381,11 +383,13 @@ Import Plain SQL file:
 
 Import Gzipped SQL file (myfile.sql.gz)
 
+        # Store the path to the SQL file.
+        sql_file=/path/to/database.sql.gz
         # Get size of file in bytes.
-        size=$(wc -c /path/to/database.sql.gz | awk '{print $1}')
+        size=$(wc -c $sql_file | awk '{print $1}')
         # If using windows alias - don't use winpty for this.
         unalias docker-compose
-        cat /path/to/database.sql.gz | docker-compose exec -T cli bash -c "pv -f -s $size | gunzip | drush sql-cli"
+        cat $sql_file | docker-compose exec -T cli bash -c "pv -f -s $size | gunzip | drush sql-cli"
         # View progress
         $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
         # If using windows alias - add back winpty for this.
