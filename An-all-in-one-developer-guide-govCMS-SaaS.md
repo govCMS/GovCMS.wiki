@@ -269,7 +269,7 @@ Once your site is running correctly, you should check for updates to the images 
 GovCMS 9 (Note: To be changed when govcms9lagoon images become available.)
 ```bash
 ahoy pull
-docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcms8lagoon/ | grep -v none | xargs -n1 docker pull | cat
+docker image ls --format {{.Repository}}:{{.Tag}} | grep govcms8lagoon/ | grep -v none | tr -d '\r' | xargs -n1 docker pull | cat
 ```
 GovCMS 8 (SaaS)
 ```bash
