@@ -2,7 +2,7 @@
 
 # GovCMS SaaS project guide
 
-**Current as of 21 February 2019.**
+**Current as of 24 June 2021.**
 
 You're reading the doco! Good on you, keep going! 
 
@@ -210,7 +210,7 @@ netstat -anb | findstr :80
     pygmy up
     ```
         
-    Ubuntu 18 users may need to append `--no-resolver`
+    MacOS and Ubuntu 18 users may need to append `--no-resolver` if the site fails to load with an 'Unable to connect' error.
 
     **Windows** (This bit must be run from within the `amazee-docker-windows` root)
 
