@@ -1,8 +1,14 @@
-**If this material is printed, it is a copy of the "An all-in-one developer guide govCMS SaaS" on the [GovCMS Wiki] (https://github.com/govCMS/govCMS/wiki). Please update the wiki if you have any corrections or improvements.**
+**Please update the `govCMS/GovCMS` wiki on Github if you have any corrections or improvements.**
 
 # GovCMS SaaS project guide
 
-**Current as of 24 June 2021.**
+**Current as of 12 July 2021.**
+
+**IMPORTANT: Drupal 8 is reaching it's End Of Life (EOL) on [2 November 2021](https://www.drupal.org/psa-2021-2021-06-29). [Drupal 7's EOL is 28 November 2022](https://www.drupal.org/psa-2020-06-24). All new site builds should use the [latest version of Drupal 9](https://www.drupal.org/download).**
+
+While some of this documentation is specific to Drupal 7 (such as certain drush commands), much of it is still relevant. If something isn't working, please update the doco :)
+
+---
 
 You're reading the doco! Good on you, keep going! 
 
