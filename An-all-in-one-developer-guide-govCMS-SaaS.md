@@ -4,7 +4,7 @@
 
 **Current as of 12 July 2021.**
 
-**IMPORTANT: Drupal 8 is reaching it's End Of Life (EOL) on [2 November 2021](https://www.drupal.org/psa-2021-2021-06-29). [Drupal 7's EOL is 28 November 2022](https://www.drupal.org/psa-2020-06-24). All new site builds should use the [latest version of Drupal 9](https://www.drupal.org/download).**
+**IMPORTANT: [Drupal 7's EOL is 28 November 2022](https://www.drupal.org/psa-2020-06-24). Drupal 8 is reaching it's End Of Life (EOL) on [2 November 2021](https://www.drupal.org/psa-2021-2021-06-29). All new site builds should use the [latest version of Drupal 9](https://www.drupal.org/download).**
 
 While some of this documentation is specific to Drupal 7 (such as certain drush commands), much of it is still relevant. If something isn't working, please update the doco :)
 
