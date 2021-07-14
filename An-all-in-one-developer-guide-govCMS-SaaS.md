@@ -357,6 +357,14 @@ You can either import a local database file via Drush, or rest your fingers whil
     docker-compose exec test bash -c 'drush sql-drop' && docker-compose exec -T test bash -c 'drush sql-cli' < ${path/to/my/local-database}.sql
     ```
 
+   **NOTE: Importing via ahoy can be painfully slow. It seems to run much faster if you run the import from inside the cli container:**
+        
+    ```
+    ahoy cli
+    drush sql-cli < mydatabase.sql
+    exit
+    ```
+
     **Mac/Linux users**: If running `ahoy mysql-import` gives you an error, the command may not exist in your `.ahoy.yml` file. If this is the case, just run the `docker-compose` version of the command instead.
 
     **Windows users**: You may get this error: `The input device is not a TTY. If you are using mintty, try prefixing the command with 'winpty'`.
