@@ -2,7 +2,7 @@
 
 # GovCMS SaaS project guide
 
-**Current as of 12 July 2021.**
+**Current as of 16 July 2021.**
 
 **IMPORTANT: [Drupal 7's EOL is 28 November 2022](https://www.drupal.org/psa-2020-06-24). Drupal 8 is reaching it's End Of Life (EOL) on [2 November 2021](https://www.drupal.org/psa-2021-2021-06-29). All new site builds should use the [latest version of Drupal 9](https://www.drupal.org/download).**
 
@@ -425,6 +425,8 @@ This option allows Docker to retrieve this container (which will probably take a
 
 GitLab automatically saves the nightly production site database backups as containers in a private Container Registry. This allows the entire container to be restored including all settings and configuration, databases, tables etc, rather than just the database dump itself.
 
+**NOTE: If you uncomment the `MARIADB` line in the `.env` file, it will enable the Build job in the Gitlab CI/CD pipeline, and will test your changes against the PROD site database, rather than the feature site you are deploying to. This can lease to failures if config entities are deleted on the source site but not the destination.**
+
 To retrieve the live site's most revent database container backup: 
 
 1. Log into the Docker Container Registry with your GitLab Personal Access Token (your account password won't work)
@@ -469,7 +471,6 @@ docker-compose up -d --build
 
 Once complete, you'll need to use [Drush to make your user account an administrator](#notes), [enable `stage_file_proxy`](#importing-files) and [other development modules](#adding-development-only-modules) ([See Step 6 of 'Build it and Run it'](#build-it-and-run-it)) etc.
 
-**NOTE: If you uncomment the `MARIADB` line in the `.env` file, it will enable the Build job in the Gitlab CI/CD pipeline, and will test your changes against the PROD site database, rather than the feature site you are deploying to. This can lease to failures if config entities are deleted on the source site but not the destination.**
 
 ### Exporting a database
 
