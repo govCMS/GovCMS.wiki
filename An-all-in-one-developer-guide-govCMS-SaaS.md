@@ -467,7 +467,9 @@ docker pull gitlab-registry-production.govcms.amazee.io/${profile_name}/${projec
 docker-compose up -d --build
 ```
 
-Once complete, you'll need to use [Drush to make your user account an administrator](#notes), [enable `stage_file_proxy`](#importing-files) and [other development modules](#adding-development-only-modules) ([See Step 6 of 'Build it and Run it'](#build-it-and-run-it)) etc. 
+Once complete, you'll need to use [Drush to make your user account an administrator](#notes), [enable `stage_file_proxy`](#importing-files) and [other development modules](#adding-development-only-modules) ([See Step 6 of 'Build it and Run it'](#build-it-and-run-it)) etc.
+
+**NOTE: If you uncomment the `MARIADB` line in the `.env` file, it will enable the Build job in the Gitlab CI/CD pipeline, and will test your changes against the PROD site database, rather than the feature site you are deploying to. This can lease to failures if config entities are deleted on the source site but not the destination.**
 
 ### Exporting a database
 
