@@ -69,7 +69,7 @@ There are a number of communication channels to use both formal and informal. A 
 The majority of public artifacts are found in either in Github or Docker Hub. This page section is not intended to be a complete list, it does not list obsolete services and repositories for example.
 
 <table>
-<tr><th>Category</th><th>Drupal 7</th><th>Drupal 8</th></tr>
+<tr><th>Category</th><th>Drupal 7</th><th>Drupal 8</th><th>Drupal 9</th></tr>
 <tr>
   <td>Templates</td>
   <td>
