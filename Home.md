@@ -81,6 +81,9 @@ The majority of public artifacts are found in either in Github or Docker Hub. Th
     <a href="https://github.com/govcms/govcms8-scaffold-paas">PaaS D8</a><br />
     <a href="https://github.com/govCMS/govCMS8_uikit_starter">UIKit starter theme</a>
   </td>
+
+  <td>
+</td>
 </tr>
 <tr>
   <td>Drupal distribution</td>
@@ -92,6 +95,8 @@ The majority of public artifacts are found in either in Github or Docker Hub. Th
     <a href="https://github.com/govCMS/govcms8">GovCMS 8</a><br />
     &raquo; <a href="https://www.drupal.org/project/govcms8">Drupal.org</a>
   </td>
+  <td>
+</td>
 </tr>
 <tr>
   <td>Composer</td>
@@ -103,6 +108,8 @@ The majority of public artifacts are found in either in Github or Docker Hub. Th
     <a href="https://github.com/govCMS/scaffold-tooling">Scaffold assets</a><br />
     <a href="https://github.com/govCMS/require-dev">Scaffold dev assets</a>
   </td>
+  <td>
+</td>
 </tr>
 <tr>
   <td>Docker</td>
@@ -114,6 +121,8 @@ The majority of public artifacts are found in either in Github or Docker Hub. Th
     <a href="https://github.com/govcms/govcms8lagoon">GovCMS Lagoon 8</a><br />
      &raquo; <a href="https://hub.docker.com/u/govcms8lagoon">Docker hub</a>
   </td>
+  <td>
+</td>
 </tr>
 </table>
 
