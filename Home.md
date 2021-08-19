@@ -44,7 +44,7 @@ This page is useful to get a bird's eye view of the GovCMS digital landscape. In
 Here are some quick links to get you to started:
 
 * [Get support](https://www.govcms.support/support/login) for your existing site.
-* [Contact GovCMS](https://www.govcms.gov.au/apply-site) about hosting.
+* [Contact GovCMS](https://www.govcms.gov.au/contact-us) about hosting.
 * [SaaS FAQ](https://github.com/govCMS/govCMS/wiki/3.2-SaaS-FAQ)
 * Learn about the [GovCMS Drupal 8](https://www.drupal.org/project/govcms8) and [GovCMS Drupal 7](https://www.drupal.org/project/govcms) distributions.
 * Read about how the current [GovCMS platform was born](https://www.finance.gov.au/about-us/news/2018/announcement-new-service-provider-govcms).
@@ -60,7 +60,6 @@ Here are some quick links to get you to started:
 There are a number of communication channels to use both formal and informal. A variety of channels ensures that GovCMS users are able to share information easily.
 
 * [Help desk](https://www.govcms.support/support/login) for existing customers
-* [GovCMS Community](https://community.govcms.gov.au/)
 * [GovCMS on GovTeams](https://www.govteams.gov.au/register)
 * [Drupal Slack](http://drupalslack.herokuapp.com/) (#australia-nz, #govcms)
 * GovCMS Slack - join #govcms above and ask for an invite
