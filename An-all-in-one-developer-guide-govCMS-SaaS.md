@@ -56,6 +56,7 @@ Ahoy can normally be used for MacOS and Linux, but the full versions should work
 - [Adding development-only modules](#adding-development-only-modules)
 - [Shutting down your computer without losing the work inside your containers](#shutting-down-your-computer-without-losing-the-work-inside-your-containers)
 - [Pushing commits](#pushing-commits)
+- [Dumping Variables](#dumping-variables)
 - [Known issues and workarounds](#known-issues-and-workarounds)
 - [Notes](#notes)
 
@@ -675,6 +676,30 @@ git config --local user.name '${your GitLab account username}'
 git config --local user.email ${your GitLab account email}
 ```
 
+## Dumping Variables
+
+In Twig you can use `dsm()`
+
+In PHP you can use `ksm()` for variable dump in status message or `kint()` for variable dump at place of execution.
+
+### Advanced Dumping
+
+When dumping deep structures, you may encounter Symfony's VarCloner limit of guaranteed at least 1 level and up to 2500 items in title.
+
+To increase minimum limit, below code can be used (example uses 10 level deep).
+
+```php
+$input = function_to_debug();
+$cloner = new \Symfony\Component\VarDumper\Cloner\VarCloner();
+$cloner->setMinDepth(10);
+$dumper = new \Symfony\Component\VarDumper\Dumper\HtmlDumper();
+$output = fopen('php://memory', 'r+b');
+$data = $cloner->cloneVar($input);
+$dumper->dump($data, $output);
+$output = stream_get_contents($output, -1, 0);
+$output = \Drupal\devel\Render\FilteredMarkup::create($output);
+\Drupal::messenger()->addMessage($output);
+```
 
 ## Known issues and workarounds
 
