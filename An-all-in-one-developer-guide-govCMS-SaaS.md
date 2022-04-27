@@ -388,23 +388,10 @@ Tested in windows (git bash) / Linux:
 
 Install pv utility in docker:
 
+        docker-compose exec -u 0 mariadb apk update
+        docker-compose exec -u 0 mariadb apk add pv
         docker-compose exec cli apk update
         docker-compose exec cli apk add pv
-
-Import Plain SQL file:
-
-        # Store the path to the SQL file.
-        sql_file=/path/to/database.sql
-        # Get size of file in bytes.
-        size=$(wc -c $sql_file | awk '{print $1}')
-        # If using windows alias - don't use winpty for this.
-        unalias docker-compose
-        cat $sql_file | docker-compose exec -T cli bash -c "pv -f -s $size | drush sql-cli"
-        # View progress
-        $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
-        # If using windows alias - add back winpty for this.
-        alias docker-compose="winpty docker-compose"
-
 
 Import Gzipped SQL file (myfile.sql.gz)
 
@@ -414,7 +401,25 @@ Import Gzipped SQL file (myfile.sql.gz)
         size=$(wc -c $sql_file | awk '{print $1}')
         # If using windows alias - don't use winpty for this.
         unalias docker-compose
-        cat $sql_file | docker-compose exec -T cli bash -c "pv -f -s $size | gunzip | drush sql-cli"
+        cat $sql_file | docker-compose exec -T mariadb sh -c "pv -f -s $size | gunzip | mysql -u drupal -pdrupal drupal"
+        # OR: (direct into mariadb container is faster)
+        # cat $sql_file | docker-compose exec -T cli bash -c "pv -f -s $size | gunzip | drush sql-cli"
+        # View progress
+        $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
+        # If using windows alias - add back winpty for this.
+        alias docker-compose="winpty docker-compose"
+
+Import Plain SQL file:
+
+        # Store the path to the SQL file.
+        sql_file=/path/to/database.sql
+        # Get size of file in bytes.
+        size=$(wc -c $sql_file | awk '{print $1}')
+        # If using windows alias - don't use winpty for this.
+        unalias docker-compose
+        cat $sql_file | docker-compose exec -T mariadb sh -c "pv -f -s $size | mysql -u drupal -pdrupal drupal"
+        # OR: (direct into mariadb container is faster)
+        # cat $sql_file | docker-compose exec -T cli bash -c "pv -f -s $size | drush sql-cli
         # View progress
         $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
         # If using windows alias - add back winpty for this.
