@@ -273,12 +273,7 @@ netstat -anb | findstr :80
 ## Image updates
 Once your site is running correctly, you should check for updates to the images on which it runs regularly. To check for updates:
 
-GovCMS 9 (Note: To be changed when govcms9lagoon images become available.)
-```bash
-ahoy pull
-docker image ls --format {{.Repository}}:{{.Tag}} | grep govcms8lagoon/ | grep -v none | tr -d '\r' | xargs -n1 docker pull | cat
-```
-GovCMS 8 (SaaS)
+GovCMS 9 (SaaS)
 ```bash
 ahoy pull
 docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcms/ | grep -v none | xargs -n1 docker pull | cat
@@ -292,11 +287,12 @@ docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcmslagoon/ | gre
 If still getting old images, you can also try these commands. (sometimes images are not shown as tagged)
 ```bash
 docker-compose pull --include-deps
-docker pull govcms/php:9.x-latest
-docker pull govcms/nginx-drupal:9.x-latest
-docker pull govcms/test:9.x-latest
-docker pull govcms/govcms:9.x-latest
-docker pull govcms/mariadb-drupal:9.x-latest
+docker pull govcms/php:9.x-latest && 
+docker pull govcms/nginx-drupal:9.x-latest && 
+docker pull govcms/test:9.x-latest && 
+docker pull govcms/govcms:9.x-latest && 
+docker pull govcms/mariadb-drupal:9.x-latest && 
+docker pull govcms/solr:9.x-latest
 ```
 
 <details>
@@ -386,12 +382,12 @@ You can either import a local database file via Drush, or rest your fingers whil
 
 Tested in windows (git bash) / Linux:
 
-Install pv utility in docker:
+Install pv utility in docker (use either mariadb/cli container command as according to sql pipe command below):
 
-        docker-compose exec -u 0 mariadb apk update
-        docker-compose exec -u 0 mariadb apk add pv
-        docker-compose exec cli apk update
-        docker-compose exec cli apk add pv
+        docker-compose exec -T -u 0 mariadb apk update
+        docker-compose exec -T -u 0 mariadb apk add pv
+        docker-compose exec -T -u 0 cli apk update
+        docker-compose exec -T -u 0 cli apk add pv
 
 Import Gzipped SQL file (myfile.sql.gz)
 
