@@ -389,7 +389,7 @@ Install pv utility in docker (use either mariadb/cli container command as accord
         docker-compose exec -T -u 0 cli apk update
         docker-compose exec -T -u 0 cli apk add pv
 
-Import Gzipped SQL file (myfile.sql.gz)
+Import Gzipped SQL file (myfile.sql.gz) [Linux/Mac/Windows git bash version]
 
         # Store the path to the SQL file.
         sql_file=/path/to/database.sql.gz
@@ -404,6 +404,13 @@ Import Gzipped SQL file (myfile.sql.gz)
         $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
         # If using windows alias - add back winpty for this.
         alias docker-compose="winpty docker-compose"
+
+Import Gzipped SQL file (myfile.sql.gz) [Windows cmd version]
+
+        set sql_file=./path/relative/to/project/database.sql.gz
+        FOR %I in (%sql_file%) do set size=%~zI
+        FOR /F "delims=" %F IN ("%sql_file%") DO SET "sql_file_full_path=%~fF"
+        type %sql_file_full_path% | docker-compose exec -T mariadb sh -c "pv -f -s %size% | gunzip | mysql -u drupal -pdrupal drupal"
 
 Import Plain SQL file:
 
