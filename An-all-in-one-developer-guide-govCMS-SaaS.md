@@ -287,12 +287,13 @@ docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcmslagoon/ | gre
 If still getting old images, you can also try these commands. (sometimes images are not shown as tagged)
 ```bash
 docker-compose pull --include-deps
-docker pull govcms/php:9.x-latest && 
-docker pull govcms/nginx-drupal:9.x-latest && 
-docker pull govcms/test:9.x-latest && 
-docker pull govcms/govcms:9.x-latest && 
-docker pull govcms/mariadb-drupal:9.x-latest && 
-docker pull govcms/solr:9.x-latest
+docker pull govcms/php:10.x-latest && 
+docker pull govcms/nginx-drupal:10.x-latest && 
+docker pull govcms/test:10.x-latest && 
+docker pull govcms/govcms:10.x-latest && 
+docker pull govcms/mariadb-drupal:10.x-latest && 
+docker pull govcms/solr:10.x-latest &&
+docker pull govcms/av:latest
 ```
 
 <details>
