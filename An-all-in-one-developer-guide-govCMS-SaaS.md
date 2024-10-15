@@ -257,8 +257,8 @@ netstat -anb | findstr :80
 5. Update the user account password using Drush:
 
     ```bash
-    ahoy drush upwd admin --password='${your-new-password}'
-    docker-compose exec -T test drush upwd admin --password='${your-new-password}'
+    ahoy drush user:password admin '${your-new-password}'
+    docker-compose exec -T test drush user:password admin '${your-new-password}'
     ```
 
 6. Login to your newly-installed Drupal site using the domain this spits out (should be `${project_name}.docker.amazee.io`; using the full URL `login` spits out will prompt a password reset):
