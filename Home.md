@@ -69,7 +69,14 @@ There are a number of communication channels to use both formal and informal. A 
 The majority of public artifacts are found in either in Github or Docker Hub. This page section is not intended to be a complete list, it does not list obsolete services and repositories for example.
 
 <table>
-<tr><th>Category</th><th>Drupal 7</th><th>Drupal 8</th><th>Drupal 9</th></tr>
+<tr><th>Category</th><th>Drupal 7</th><th>Drupal 8</th><th>Drupal 9 and 10</th></tr>
+<tr>
+
+</tr>
+  <td>Status</td>
+  <td>End of Life ❌</td>
+  <td>End of Life ❌</td>
+  <td>Active ✅</td>
 <tr>
   <td>Templates</td>
   <td>
@@ -83,7 +90,7 @@ The majority of public artifacts are found in either in Github or Docker Hub. Th
   </td>
 
   <td>
-<a href="https://github.com/govcms/scaffold">SaaS & PaaS D9</a>
+<a href="https://github.com/govcms/scaffold">SaaS & PaaS</a>
 </td>
 </tr>
 <tr>
@@ -96,8 +103,9 @@ The majority of public artifacts are found in either in Github or Docker Hub. Th
     <a href="https://github.com/govCMS/govcms8">GovCMS 8</a><br />
     &raquo; <a href="https://www.drupal.org/project/govcms8">Drupal.org</a>
   </td>
-  <td>
-</td>
+    <td>
+    <a href="https://github.com/govCMS/govcms">GovCMS</a><br />
+  </td>
 </tr>
 <tr>
   <td>Composer</td>
@@ -109,7 +117,7 @@ The majority of public artifacts are found in either in Github or Docker Hub. Th
     <a href="https://github.com/govCMS/scaffold-tooling">Scaffold assets</a><br />
     <a href="https://github.com/govCMS/require-dev">Scaffold dev assets</a>
   </td>
-  <td>
+  <td><a href="https://github.com/govCMS/scaffold-tooling">Scaffold assets</a>
 </td>
 </tr>
 <tr>
@@ -122,7 +130,7 @@ The majority of public artifacts are found in either in Github or Docker Hub. Th
     <a href="https://github.com/govcms/govcms8lagoon">GovCMS Lagoon 8</a><br />
      &raquo; <a href="https://hub.docker.com/u/govcms8lagoon">Docker hub</a>
   </td>
-  <td>
+  <td><a href="https://github.com/govcms/govcmslagoon">GovCMS Lagoon</a>
 </td>
 </tr>
 </table>
