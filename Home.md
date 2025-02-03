@@ -46,11 +46,11 @@ Here are some quick links to get you to started:
 * [Get support](https://www.govcms.support/support/login) for your existing site.
 * [Contact GovCMS](https://www.govcms.gov.au/contact-us) about hosting.
 * [SaaS FAQ](https://github.com/govCMS/govCMS/wiki/3.2-SaaS-FAQ)
-* Learn about the [GovCMS Drupal 8](https://www.drupal.org/project/govcms8) and [GovCMS Drupal 7](https://www.drupal.org/project/govcms) distributions.
+* Learn about the [GovCMS Drupal](https://www.drupal.org/project/govcms) distribution.
 * Read about how the current [GovCMS platform was born](https://www.finance.gov.au/about-us/news/2018/announcement-new-service-provider-govcms).
 * Get [GovCMS training](https://www.govcms.gov.au/support/govcms-training).
 * Learn about the [Lagoon platform](https://docs.lagoon.sh/).
-* Learn about [Drupal CMS](https://www.drupal.org).
+* Learn about [Drupal](https://www.drupal.org).
 * [How to export/import a Drupal database by Tyler Frankenstein](http://www.tylerfrankenstein.com/code/use-drush-export-import-drupal-mysql-database-dump-file)
 * [Drupal Migration guide by Drupalize.me](https://drupalize.me/series/drupal-migrate) (full access requires a Drupalize.me membership)
 * [Migration guide: 31 Days of Migrations](https://understanddrupal.com/31-days-of-migrations)
