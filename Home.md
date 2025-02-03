@@ -76,7 +76,7 @@ The majority of public artifacts are found in either in Github or Docker Hub. Th
   <td>Status</td>
   <td>End of Life ❌</td>
   <td>End of Life ❌</td>
-  <td>Active ✅</td>
+  <td>Active (Drupal 10) ✅</td>
 <tr>
   <td>Templates</td>
   <td>
