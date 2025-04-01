@@ -273,7 +273,7 @@ netstat -anb | findstr :80
 ## Image updates
 Once your site is running correctly, you should check for updates to the images on which it runs regularly. To check for updates:
 
-GovCMS 9 (SaaS)
+GovCMS 9/10 (SaaS)
 ```bash
 ahoy pull
 docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcms/ | grep -v none | xargs -n1 docker pull | cat
@@ -286,7 +286,6 @@ docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep govcmslagoon/ | gre
 
 If still getting old images, you can also try these commands. (sometimes images are not shown as tagged)
 ```bash
-docker-compose pull --include-deps
 docker pull govcms/php:10.x-latest && 
 docker pull govcms/nginx-drupal:10.x-latest && 
 docker pull govcms/test:10.x-latest && 
@@ -294,6 +293,9 @@ docker pull govcms/govcms:10.x-latest &&
 docker pull govcms/mariadb-drupal:10.x-latest && 
 docker pull govcms/solr:10.x-latest &&
 docker pull govcms/av:latest
+
+# Optional extra.
+docker image ls --format \"{{.Repository}}:{{.Tag}}\" | grep selenium/standalone-chrome | grep -v none | xargs -n1 docker pull | cat
 ```
 
 <details>
@@ -326,7 +328,7 @@ Windows (powershell): (update stored images)
 
 All: (build the new govcms containers now from new images)
 
-        docker-compose build --no-cache
+        docker compose build --no-cache
 </details>
 
 If any updates are found, you'll need to rebuild your containers with `docker-compose up -d --build`.
@@ -385,12 +387,28 @@ Tested in windows (git bash) / Linux:
 
 Install pv utility in docker (use either mariadb/cli container command as according to sql pipe command below):
 
-        docker-compose exec -T -u 0 mariadb apk update
-        docker-compose exec -T -u 0 mariadb apk add pv
-        docker-compose exec -T -u 0 cli apk update
-        docker-compose exec -T -u 0 cli apk add pv
+-> Summary / quick version:
+
+        docker compose exec -T -u 0 mariadb apk add pv
+
+-> Optional Full list version (adds pv import to drush as well):
+
+        docker compose exec -T -u 0 mariadb apk update
+        docker compose exec -T -u 0 mariadb apk add pv
+        docker compose exec -T -u 0 cli apk update
+        docker compose exec -T -u 0 cli apk add pv
 
 Import Gzipped SQL file (myfile.sql.gz) [Linux/Mac/Windows git bash version]
+
+-> Summary Version: (Linux/Mac/Windows WSL)
+
+        # Store the path to the SQL file.
+        sql_file=/path/to/database.sql.gz
+        # Get size of file in bytes.
+        size=$(wc -c $sql_file | awk '{print $1}')
+        cat $sql_file | docker compose exec -T mariadb sh -c "pv -f -s $size | gunzip | mysql -u drupal -pdrupal drupal"
+
+-> Full version: (Linux/Mac/Windows WSL)
 
         # Store the path to the SQL file.
         sql_file=/path/to/database.sql.gz
@@ -398,22 +416,24 @@ Import Gzipped SQL file (myfile.sql.gz) [Linux/Mac/Windows git bash version]
         size=$(wc -c $sql_file | awk '{print $1}')
         # If using windows alias - don't use winpty for this.
         unalias docker-compose
-        cat $sql_file | docker-compose exec -T mariadb sh -c "pv -f -s $size | gunzip | mysql -u drupal -pdrupal drupal"
+        unalias "docker compose"
+        cat $sql_file | docker compose exec -T mariadb sh -c "pv -f -s $size | gunzip | mysql -u drupal -pdrupal drupal"
         # OR: (direct into mariadb container is faster)
-        # cat $sql_file | docker-compose exec -T cli bash -c "pv -f -s $size | gunzip | drush sql-cli"
+        # cat $sql_file | docker compose exec -T cli bash -c "pv -f -s $size | gunzip | drush sql-cli"
         # View progress
         $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
         # If using windows alias - add back winpty for this.
         alias docker-compose="winpty docker-compose"
+        alias "docker compose"="winpty docker compose"
 
-Import Gzipped SQL file (myfile.sql.gz) [Windows cmd version]
+-> Import Gzipped SQL file (myfile.sql.gz) [Windows cmd version]
 
         set sql_file=./path/relative/to/project/database.sql.gz
         FOR %I in (%sql_file%) do set size=%~zI
         FOR /F "delims=" %F IN ("%sql_file%") DO SET "sql_file_full_path=%~fF"
         type %sql_file_full_path% | docker-compose exec -T mariadb sh -c "pv -f -s %size% | gunzip | mysql -u drupal -pdrupal drupal"
 
-Import Plain SQL file:
+-> Import Plain SQL file, not gzipped: (Linux/Mac/Windows WSL)
 
         # Store the path to the SQL file.
         sql_file=/path/to/database.sql
