@@ -406,7 +406,9 @@ Import Gzipped SQL file (myfile.sql.gz) [Linux/Mac/Windows git bash version]
         sql_file=/path/to/database.sql.gz
         # Get size of file in bytes.
         size=$(wc -c $sql_file | awk '{print $1}')
-        cat $sql_file | docker compose exec -T mariadb sh -c "pv -f -s $size | gunzip | mysql -u drupal -pdrupal drupal"
+        cat $sql_file | docker compose exec -T mariadb sh -c "pv -f -s $size | gunzip | 
+          awk 'NR == 1 && /\/\*M\!999999\\\- enable the sandbox mode \*\// {next} {print}' | 
+          mariadb -u drupal -pdrupal drupal"
 
 -> Full version: (Linux/Mac/Windows WSL)
 
@@ -417,8 +419,10 @@ Import Gzipped SQL file (myfile.sql.gz) [Linux/Mac/Windows git bash version]
         # If using windows alias - don't use winpty for this.
         unalias docker-compose
         unalias "docker compose"
-        cat $sql_file | docker compose exec -T mariadb sh -c "pv -f -s $size | gunzip | mysql -u drupal -pdrupal drupal"
-        # OR: (direct into mariadb container is faster)
+        cat $sql_file | docker compose exec -T mariadb sh -c "pv -f -s $size | gunzip | 
+          awk 'NR == 1 && /\/\*M\!999999\\\- enable the sandbox mode \*\// {next} {print}' | 
+          mariadb -u drupal -pdrupal drupal"
+        # OR: (direct into mariadb container is faster, but awk string replacement not required)
         # cat $sql_file | docker compose exec -T cli bash -c "pv -f -s $size | gunzip | drush sql-cli"
         # View progress
         $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
@@ -441,13 +445,25 @@ Import Gzipped SQL file (myfile.sql.gz) [Linux/Mac/Windows git bash version]
         size=$(wc -c $sql_file | awk '{print $1}')
         # If using windows alias - don't use winpty for this.
         unalias docker-compose
-        cat $sql_file | docker-compose exec -T mariadb sh -c "pv -f -s $size | mysql -u drupal -pdrupal drupal"
+        cat $sql_file | docker-compose exec -T mariadb sh -c "pv -f -s $size | 
+          awk 'NR == 1 && /\/\*M\!999999\\\- enable the sandbox mode \*\// {next} {print}' | 
+          mysql -u drupal -pdrupal drupal"
         # OR: (direct into mariadb container is faster)
         # cat $sql_file | docker-compose exec -T cli bash -c "pv -f -s $size | drush sql-cli
         # View progress
         $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
         # If using windows alias - add back winpty for this.
         alias docker-compose="winpty docker-compose"
+
+Note: if you get error "import: ERROR 1273 (HY000) at line 25: Unknown collation: 'utf8mb4_0900_ai_ci'".
+Then you rename the collection at run time via piping with `sed -e 's/utf8mb4_0900_ai_ci/utf8mb4_unicode_ci/g'` e.g.
+
+        cat $sql_file | docker compose exec -T mariadb sh -c "pv -f -s $size | gunzip | 
+          awk 'NR == 1 && /\/\*M\!999999\\\- enable the sandbox mode \*\// {next} {print}' |
+          sed -e 's/utf8mb4_0900_ai_ci/utf8mb4_unicode_ci/g' |
+          mariadb -u drupal -pdrupal drupal"
+
+Credit for awk solution: https://discourse.roots.io/t/recent-mariadb-dump-file-compatibility-change-breaks-wp-db-import/27303
 
 </details>
     
