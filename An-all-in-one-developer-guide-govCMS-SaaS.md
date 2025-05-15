@@ -57,6 +57,7 @@ Ahoy can normally be used for MacOS and Linux, but the full versions should work
 - [Shutting down your computer without losing the work inside your containers](#shutting-down-your-computer-without-losing-the-work-inside-your-containers)
 - [Pushing commits](#pushing-commits)
 - [Dumping Variables](#dumping-variables)
+- [Running multiple copies of the same project](#running-multiple-copies-of-the-same-project)
 - [Known issues and workarounds](#known-issues-and-workarounds)
 - [Notes](#notes)
 
@@ -754,6 +755,37 @@ $dumper->dump($data, $output);
 $output = stream_get_contents($output, -1, 0);
 $output = \Drupal\devel\Render\FilteredMarkup::create($output);
 \Drupal::messenger()->addMessage($output);
+```
+
+## Running multiple copies of the same project
+
+Currently the `container_name` in the `cli` container is not dynamic so you will get a naming conflict, even though you have set `COMPOSE_PROJECT_NAME` to be unique.
+
+[See here](https://github.com/govCMS/scaffold/issues/126) for a proposed fix.
+
+In the interim you can use the following by creating a `docker-compose.override.yml` file (rebuild of containers is required).
+Note to change `MYPROJECT` to your project name.
+
+```yml
+x-lagoon-project: &lagoon-project
+  ${COMPOSE_PROJECT_NAME:-MYPROJECT}
+
+services:
+  cli:
+    image: *lagoon-project
+    container_name: !reset
+  test:
+    build:
+      args:
+        CLI_IMAGE: *lagoon-project
+  nginx:
+    build:
+      args:
+        CLI_IMAGE: *lagoon-project
+  php:
+    build:
+      args:
+        CLI_IMAGE: *lagoon-project
 ```
 
 ## Known issues and workarounds
