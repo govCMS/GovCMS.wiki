@@ -417,9 +417,11 @@ Import Gzipped SQL file (myfile.sql.gz) [Linux/Mac/Windows git bash version]
         sql_file=/path/to/database.sql.gz
         # Get size of file in bytes.
         size=$(wc -c $sql_file | awk '{print $1}')
+
         # If using windows alias - don't use winpty for this.
         unalias docker-compose
         unalias "docker compose"
+
         cat $sql_file | docker compose exec -T mariadb sh -c "pv -f -s $size | gunzip | 
           awk 'NR == 1 && /\/\*M\!999999\\\- enable the sandbox mode \*\// {next} {print}' | 
           mariadb -u drupal -pdrupal drupal"
@@ -427,6 +429,14 @@ Import Gzipped SQL file (myfile.sql.gz) [Linux/Mac/Windows git bash version]
         # cat $sql_file | docker compose exec -T cli bash -c "pv -f -s $size | gunzip | drush sql-cli"
         # View progress
         $ 10 MB 0:00:00 [2.28MiB/s] [>                                  ]  0% ETA 0:15:00
+
+        # SQL historical backup from GovCMS dashboard version (.tar.gz file)
+        cat $sql_file | docker compose exec -T mariadb sh -c "pv -f -s $size | tar --to-stdout -xzf - |
+          awk 'NR == 1 && /\/\*M\!999999\\\- enable the sandbox mode \*\// {next} {print}' | 
+          mariadb -u drupal -pdrupal drupal"
+        # OR: (direct into mariadb container is faster, but awk string replacement not required)
+        # cat $sql_file | docker compose exec -T cli bash -c "pv -f -s $size | tar --to-stdout -xzf - | drush sql-cli"
+
         # If using windows alias - add back winpty for this.
         alias docker-compose="winpty docker-compose"
         alias "docker compose"="winpty docker compose"
