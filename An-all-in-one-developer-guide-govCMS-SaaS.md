@@ -2,16 +2,6 @@
 
 # GovCMS SaaS project guide
 
-**Current as of 16 July 2021.**
-
-**IMPORTANT: [Drupal 7's EOL is 28 November 2022](https://www.drupal.org/psa-2020-06-24). Drupal 8 is reaching it's End Of Life (EOL) on [2 November 2021](https://www.drupal.org/psa-2021-2021-06-29). All new site builds should use the [latest version of Drupal 9](https://www.drupal.org/download).**
-
-While some of this documentation is specific to Drupal 7 (such as certain drush commands), much of it is still relevant. If something isn't working, please update the doco :)
-
----
-
-You're reading the doco! Good on you, keep going! 
-
 This guide allows you to spin up a new govCMS Drupal 7 SaaS site locally using Docker, then import an existing SaaS site over it for local development. It covers using Windows, Linux or Mac OS, and assumes basic web developer knowledge and experience using a command line. 
 
 While anyone can create a new govCMS site via the official distro, importing a govCMS SaaS client site requires appropriate access to the site project repository to have already been granted by the Department of Finance. 
